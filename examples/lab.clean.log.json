@@ -1,0 +1,166 @@
+{
+  "tool": "MoGrid LabSheet MVP",
+  "input": "examples/lab.csv",
+  "output": "examples/lab.clean.csv",
+  "encoding_detected": "utf-8-sig",
+  "input_total_rows": 21,
+  "header_line": 4,
+  "header": [
+    "试样编号",
+    "温度(°C)",
+    "载荷(kN)",
+    "位移_mm",
+    "应力_MPa",
+    "单位",
+    "备注"
+  ],
+  "header_detection": {
+    "method": "scored",
+    "score": 61,
+    "skipped_before_header": [
+      {
+        "line": 1,
+        "reason": "标题/元信息行",
+        "content": "拉伸试验记录表,,,,,,"
+      },
+      {
+        "line": 2,
+        "reason": "标题/元信息行",
+        "content": "试验日期：2026-12-28  操作员：王梓赫,,,,,,"
+      },
+      {
+        "line": 3,
+        "reason": "注释行",
+        "content": "# 仪器：万能试验机 UTM-200，采样率 10Hz,,,,,,"
+      }
+    ]
+  },
+  "rows_after_header": 17,
+  "empty_rows_removed": 1,
+  "empty_columns_removed": 0,
+  "duplicate_rows_removed": 1,
+  "rows_truncated_to_header_width": 0,
+  "output_rows": 15,
+  "output_columns": 7,
+  "unit_detection": [
+    {
+      "column": "温度(°C)",
+      "index": 1,
+      "embedded_unit": "°C",
+      "is_unit_column": false,
+      "sample_values": null
+    },
+    {
+      "column": "载荷(kN)",
+      "index": 2,
+      "embedded_unit": "kN",
+      "is_unit_column": false,
+      "sample_values": null
+    },
+    {
+      "column": "位移_mm",
+      "index": 3,
+      "embedded_unit": "mm",
+      "is_unit_column": false,
+      "sample_values": null
+    },
+    {
+      "column": "应力_MPa",
+      "index": 4,
+      "embedded_unit": "MPa",
+      "is_unit_column": false,
+      "sample_values": null
+    },
+    {
+      "column": "单位",
+      "index": 5,
+      "embedded_unit": null,
+      "is_unit_column": true,
+      "sample_values": [
+        "MPa",
+        "MPa",
+        "MPa"
+      ]
+    }
+  ],
+  "numeric_columns_iqr": [
+    {
+      "column": "温度(°C)",
+      "numeric_count": 15,
+      "nonempty_count": 15,
+      "q1": 23.5,
+      "q3": 23.65,
+      "iqr": 0.15,
+      "lower_fence": 23.275,
+      "upper_fence": 23.875,
+      "outliers": [
+        {
+          "row": 10,
+          "value": 85.0
+        }
+      ]
+    },
+    {
+      "column": "载荷(kN)",
+      "numeric_count": 15,
+      "nonempty_count": 15,
+      "q1": 12.35,
+      "q3": 12.85,
+      "iqr": 0.5,
+      "lower_fence": 11.6,
+      "upper_fence": 13.6,
+      "outliers": [
+        {
+          "row": 10,
+          "value": 45.9
+        },
+        {
+          "row": 13,
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "column": "位移_mm",
+      "numeric_count": 15,
+      "nonempty_count": 15,
+      "q1": 1.015,
+      "q3": 1.055,
+      "iqr": 0.04,
+      "lower_fence": 0.955,
+      "upper_fence": 1.115,
+      "outliers": [
+        {
+          "row": 10,
+          "value": 3.85
+        },
+        {
+          "row": 13,
+          "value": 0.02
+        }
+      ]
+    },
+    {
+      "column": "应力_MPa",
+      "numeric_count": 15,
+      "nonempty_count": 15,
+      "q1": 247.0,
+      "q3": 257.0,
+      "iqr": 10.0,
+      "lower_fence": 232.0,
+      "upper_fence": 272.0,
+      "outliers": [
+        {
+          "row": 10,
+          "value": 918.0
+        },
+        {
+          "row": 13,
+          "value": 6.0
+        }
+      ]
+    }
+  ],
+  "outlier_cells_marked": 7,
+  "mark_note": "异常值单元格在输出 CSV 中加 * 后缀标记，原始数值不删改"
+}
